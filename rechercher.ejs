@@ -1,0 +1,27 @@
+<h1>Recherche de produits</h1>
+<form method="GET" action="/recherche">
+    <select name="categorie">
+        <option value="">-- Catégorie --</option>
+        <option value="Fourniture">Fourniture</option>
+        <option value="Accessoire">Accessoire</option>
+        <option value="Électronique">Électronique</option>
+        <option value="Autre">Autre</option>
+    </select>
+    <input type="number" name="prix_min" placeholder="Prix minimum">
+    <input type="number" name="prix_max" placeholder="Prix maximum">
+    <label><input type="checkbox" name="en_stock" value="1"> En stock uniquement </label>
+    <button type="submit">Rechercher</button>
+    <a href="/recherche"><button type="button">Réinitialiser</button></a>
+</form>
+<p><%= count %> résultats trouvés</p>
+<ul>
+    <% produits.forEach(p => { %>
+    <li><%= p.nom %> - <%= p.prix %> FCFA - <%= p.categorie %></li> <% }) %>
+</ul>
+<p>Critères actifs :</p>
+<ul>
+    <% if (criteres.categorie) { %><li>Catégorie : <%= criteres.categorie %></li><% } %>
+    <% if (criteres.prix_min) { %><li>Prix min : <%= criteres.prix_min %></li><% } %>
+    <% if (criteres.prix_max) { %><li>Prix max : <%= criteres.prix_max %></li><% } %>
+    <% if (criteres.en_stock) { %><li>En stock uniquement</li><% } %>
+</ul>

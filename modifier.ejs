@@ -1,0 +1,16 @@
+<h1>Modifier le produit ID <%= produit.id %></h1>
+<% if (error) { %>
+    <p style="color:red"><%= error %></p>
+<% } %>
+<form action="/produits/<%= produit.id %>/modifier" method="POST">
+    <input type="text" name="nom" value="<%= produit.nom %>" required><br>
+    <input type="number" name="prix" value="<%= produit.prix %>" required><br>
+    <input type="number" name="quantite" value="<%= produit.quantite %>" required><br>
+    <select name="categorie" required>
+        <option value="Fourniture" <%= produit.categorie === 'Fourniture' ? 'selected' : '' %>>Fourniture</option>
+        <option value="Accessoire" <%= produit.categorie === 'Accessoire' ? 'selected' : '' %>>Accessoire</option>
+        <option value="Électronique" <%= produit.categorie === 'Électronique' ? 'selected' : '' %>>Électronique</option>
+        <option value="Autre" <%= produit.categorie === 'Autre' ? 'selected' : '' %>>Autre</option>
+    </select><br>
+    <button type="submit">Modifier</button>
+</form>

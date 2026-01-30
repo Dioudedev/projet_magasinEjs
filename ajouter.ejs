@@ -1,0 +1,17 @@
+<h1>Ajouter un produit</h1>
+<% if (error) { %>
+    <p style="color:red"><%= error %></p>
+<% } %>
+<form action="/produits" method="POST">
+    <input type="text" name="nom" placeholder="Nom du produit" value="<%= values.nom || '' %>" required><br>
+    <input type="number" name="prix" placeholder="Prix en FCFA" value="<%= values.prix || '' %>" required><br>
+    <input type="number" name="quantite" placeholder="Quantité" value="<%= values.quantite || '' %>" required><br>
+<select name="categorie" required>
+    <option value="">-- Choisir une catégorie --</option>
+    <option value="Fourniture">Fourniture</option>
+    <option value="Accessoire">Accessoire</option>
+    <option value="Électronique">Électronique</option>
+    <option value="Autre">Autre</option>
+</select><br>
+<button type="submit">Ajouter</button>
+</form>

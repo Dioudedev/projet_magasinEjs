@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Liste des Produits</title>
+<style>
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    .rupture { color: red; font-weight: bold; }
+    nav a { margin: 10px; } button { padding: 5px 10px; }
+    .btn-modifier { background: orange; }
+    .btn-supprimer { background: red; color: white; }
+    .btn-disabled { background: grey; color: white; cursor: not-allowed; }
+</style>
+</head>
+
+<body>
+<nav>
+    <a href="/">Accueil</a>
+    <a href="/ajouter">Ajouter un produit</a>
+    <a href="/recherche">Rechercher</a>
+    <a href="/stats">Statistiques</a>
+</nav>
+<h1>Liste des Produits</h1>
+<table>
+    <tr>
+        <th>ID</th><th>Nom</th><th>Prix (FCFA)</th><th>Quantité</th><th>Catégorie</th><th>Actions</th>
+    </tr>
+    <% produits.forEach(p => { %>
+    <tr>
+        <td><%= p.id %></td>
+        <td><%= p.nom %></td>
+        <td><%= p.prix %> FCFA</td>
+        <td class="<%= p.quantite === 0 ? 'rupture' : '' %>"> <%= p.quantite %> </td>
+        <td><%= p.categorie %></td>
+        <td>
+            <a href="/modifier/<%= p.id %>">
+                <button class="btn-modifier">Modifier</button>
+            </a>
+            <% if (p.quantite === 0) { %>
+                <form action="/produits/<%= p.id %>/supprimer" method="POST" style="display:inline;">
+                    <button class="btn-supprimer">Supprimer</button>
+                </form>
+                <% } else { %>
+                    <button class="btn-disabled" disabled>Supprimer</button>
+                <% } %>
+            </td>
+        </tr>
+        <% }) %>
+    </table>
+</body>
+</html>
